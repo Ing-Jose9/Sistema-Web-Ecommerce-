@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranchito Grajales | Sabor Irresistible</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --dorado: #c5a059;
+            --oscuro-puro: #0a0a0a;
+            --oscuro-card: #1a1a1a;
+        }
+
+        body { 
+            background-color: var(--oscuro-puro); 
+            color: white; 
+            font-family: 'Georgia', serif; 
+        }
+
+        /* Navbar con Logo en la esquina */
+        .navbar-custom {
+            background-color: rgba(10, 10, 10, 0.98);
+            border-bottom: 1px solid var(--dorado);
+            padding: 15px 0;
+        }
+
+        .logo-premium { height: 70px; }
+
+        .nav-link {
+            color: white !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none !important;
+        }
+
+        .nav-link.active {
+            color: var(--dorado) !important;
+            border-bottom: 2px solid var(--dorado) !important;
+            background: none !important;
+        }
+
+        /* Hero Section con Ensalada */
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.2) 100%),
+                        url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop'); /* Imagen de Ensalada */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-title { font-size: 3rem; color: var(--dorado); }
+        .hero-description { font-style: italic; color: #ccc; max-width: 600px; }
+
+        /* Contenedor de Menú */
+        .menu-section { padding: 60px 0; display: none; }
+        .menu-section.active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card-platillo {
+            background-color: var(--oscuro-card);
+            border: 1px solid #333;
+            transition: 0.3s;
+            color: white;
+        }
+
+        .card-platillo:hover { border-color: var(--dorado); }
+
+        .btn-gold {
+            background-color: var(--dorado);
+            color: black;
+            font-weight: bold;
+            border-radius: 0;
+            border: none;
+        }
+
+        .carrito-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--dorado);
+            color: black;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+            border: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo" class="logo-premium">
+        </a>
+        <div class="collapse navbar-collapse justify-content-center">
+            <ul class="nav nav-tabs border-0" id="mainNav">
+                <li class="nav-item"><a class="nav-link" onclick="mostrarSeccion('comidas', this)">Comidas</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="mostrarSeccion('bebidas', this)">Bebidas</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="mostrarSeccion('cocteles', this)">Cocteles</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="mostrarSeccion('salon', this)">Salón de Eventos</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header id="hero" class="hero-section">
+    <div class="container">
+        <h1 class="hero-title">Bienvenidos a Ranchito Grajales</h1>
+        <p class="hero-description mt-3">
+            Un lugar donde la calidad, el excelente servicio y un sabor irresistible se unen para conquistar tu paladar. 
+            En Ranchito Grajales cada platillo está preparado con pasión y dedicación, pensado para que disfrutes momentos únicos en un ambiente cálido y familiar.
+        </p>
+        <button class="btn btn-gold mt-4" onclick="document.getElementById('comidas').scrollIntoView(); mostrarSeccion('comidas')">EXPLORAR MENÚ</button>
+    </div>
+</header>
+
+<div class="container mt-5">
+    
+    <section id="comidas" class="menu-section active">
+        <h2 class="text-center mb-5" style="color:var(--dorado)">NUESTRAS COMIDAS</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card card-platillo">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" class="card-img-top" alt="Ensalada">
+                    <div class="card-body text-center">
+                        <h5>Ensalada César Gourmet</h5>
+                        <p class="small text-muted">Frescura irresistible con el toque de la casa.</p>
+                        <h5 class="text-warning">$185.00</h5>
+                        <button class="btn btn-gold w-100 mt-2" onclick="agregarAlCarrito('Ensalada César', 185)">AGREGAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bebidas" class="menu-section">
+        <h2 class="text-center mb-5" style="color:var(--dorado)">BEBIDAS REFRESCANTES</h2>
+        </section>
+
+    <section id="cocteles" class="menu-section">
+        <h2 class="text-center mb-5" style="color:var(--dorado)">COCTELERÍA</h2>
+        </section>
+
+    <section id="salon" class="menu-section">
+        <h2 class="text-center mb-5" style="color:var(--dorado)">SALÓN DE EVENTOS</h2>
+        </section>
+
+</div>
+
+<button class="carrito-btn" data-bs-toggle="modal" data-bs-target="#modalCarrito">
+    <i class="bi bi-cart"></i> MI PEDIDO (<span id="cuenta-carrito">0</span>)
+</button>
+
+<div class="modal fade" id="modalCarrito" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-warning">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-warning">RESUMEN DEL PEDIDO</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul id="lista-carrito" class="list-group list-group-flush mb-3"></ul>
+                <h4 class="text-end">TOTAL: $<span id="total-carrito">0.00</span></h4>
+                <hr class="bg-secondary">
+                <input type="text" id="nombre-cliente" class="form-control mb-2 bg-dark text-white border-secondary" placeholder="Nombre completo">
+                <input type="text" id="direccion-cliente" class="form-control mb-2 bg-dark text-white border-secondary" placeholder="Dirección de entrega">
+                <textarea id="referencia-cliente" class="form-control bg-dark text-white border-secondary" placeholder="Referencias (Casa azul, alado de ferretería...)"></textarea>
+            </div>
+            <div class="modal-footer border-secondary">
+                <button class="btn btn-gold w-100" onclick="enviarPedido()">CONFIRMAR PEDIDO</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let carrito = [];
+    let total = 0;
+
+    function mostrarSeccion(id, elemento) {
+        // Ocultar todas
+        document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+        // Mostrar la seleccionada
+        document.getElementById(id).classList.add('active');
+        // Ocultar hero al ver menú
+        document.getElementById('hero').style.display = 'none';
+        
+        // Manejar clase active en links
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        if(elemento) elemento.classList.add('active');
+        
+        window.scrollTo(0,0);
+    }
+
+    function agregarAlCarrito(nombre, precio) {
+        carrito.push({nombre, precio});
+        total += precio;
+        document.getElementById('cuenta-carrito').innerText = carrito.length;
+        actualizarInterfaz();
+    }
+
+    function actualizarInterfaz() {
+        const lista = document.getElementById('lista-carrito');
+        lista.innerHTML = '';
+        carrito.forEach(item => {
+            lista.innerHTML += `<li class="list-group-item bg-dark text-white d-flex justify-content-between border-secondary">
+                ${item.nombre} <span>$${item.precio.toFixed(2)}</span>
+            </li>`;
+        });
+        document.getElementById('total-carrito').innerText = total.toFixed(2);
+    }
+
+    async function enviarPedido() {
+        const nombre = document.getElementById('nombre-cliente').value;
+        const direccion = document.getElementById('direccion-cliente').value;
+        const referencias = document.getElementById('referencia-cliente').value;
+        
+        if(!nombre || !direccion) { alert("Complete los datos"); return; }
+
+        const response = await fetch('/confirmar_pedido', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({nombre, direccion, referencias, total: total.toFixed(2), carrito})
+        });
+
+        if(response.ok) {
+            alert(`¡Gracias, ${nombre}! Tu pedido está siendo preparado. Recibirás noticias pronto.`);
+            location.reload();
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
